@@ -1,0 +1,10 @@
+<!--
+  Agregar dentro de <manifest> en:
+  android/app/src/main/AndroidManifest.xml
+  (antes de la etiqueta <application>)
+-->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+
+<!-- Solo si se necesita ubicación en segundo plano -->
+<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>

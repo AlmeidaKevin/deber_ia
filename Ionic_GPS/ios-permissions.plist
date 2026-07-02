@@ -1,0 +1,8 @@
+<!--
+  Agregar dentro de ios/App/App/Info.plist
+-->
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>Esta app necesita tu ubicación para mostrarte contenido cercano</string>
+
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>Esta app necesita tu ubicación incluso en segundo plano</string>

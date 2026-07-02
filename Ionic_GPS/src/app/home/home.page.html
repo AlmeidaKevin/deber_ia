@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>GPS con Ionic + Capacitor</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ubicación actual</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ng-container *ngIf="position; else sinDatos">
+        <p><strong>Latitud:</strong> {{ position.coords.latitude }}</p>
+        <p><strong>Longitud:</strong> {{ position.coords.longitude }}</p>
+        <p><strong>Precisión:</strong> {{ position.coords.accuracy }} m</p>
+        <p><strong>Hora:</strong> {{ position.timestamp | date:'medium' }}</p>
+      </ng-container>
+      <ng-template #sinDatos>
+        <p>Todavía no se ha obtenido la ubicación.</p>
+      </ng-template>
+
+      <ion-text color="danger" *ngIf="error">
+        <p>{{ error.message }}</p>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="block" (click)="obtenerUbicacionActual()" [disabled]="loading">
+    <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+    <span *ngIf="!loading">Obtener ubicación actual</span>
+  </ion-button>
+
+  <ion-button expand="block" [color]="watching ? 'danger' : 'success'" (click)="toggleSeguimiento()">
+    {{ watching ? 'Detener seguimiento' : 'Iniciar seguimiento (watch)' }}
+  </ion-button>
+</ion-content>
